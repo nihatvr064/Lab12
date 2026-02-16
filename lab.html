@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+                      <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>University Course Registration System</h1>
+<a href="">Registration</a> |
+<a href="">Schedle</a> |
+<a href="">Transcript</a> |
+<a href="">Faculty</a>
+<hr>
+<h2>Course Registration Form</h2>
+<p><b>Instructions</b>: Create a complete course registration system with nested forms, complex tables, and proper fieldsets</p>
+<form>
+    <fieldset>
+        <legend>Student Information</legend>
+        <table>
+            <tr>
+                <td><label for="student-id">Student ID:</label></td>
+                <td><input type="text" id="student-id" name="student-id" required pattern="[0-9]{8}"></td>
+                <td><label for="full-name">Full Name:</label></td>
+                <td><input type="text" id="full-name" name="full-name" required></td>
+            </tr>
+            <tr>
+                <td><label for="email">Email:</label></td>
+                <td><input type="email" id="email" name="email" required></td>
+                <td><label for="phone">Phone:</label></td>
+                <td><input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"></td>
+            </tr>
+            <tr>
+                <td><label for="major">Major:</label></td>
+                <td>
+                    <select id="major" name="major" required>
+                        <option value="">Select Major</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="eng">Engineering</option>
+                        <option value="math">Mathematics</option>
+                        <option value="phy">Physics</option>
+                    </select>
+                </td>
+                <td><label for="year">Academic Year:</label></td>
+                <td>
+                    <select id="year" name="year" required>
+                        <option value="1">Freshman</option>
+                        <option value="2">Sophomore</option>
+                        <option value="3">Junior</option>
+                        <option value="4">Senior</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+    <fieldset>
+        <legend>Course Selection(Select up to 6 courses)</legend>
+        <table border="1" cellpadding="10" cellspacing="0">
+            <tr>
+                <th>Select</th>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Credits</th>
+                <th>Professor</th>
+                <th>Schedule</th>
+                <th>Prerequisites</th>
+                <th>Capacity</th>
+            </tr>
+           <tr>
+                <td><input type="checkbox" name="course1" value="CS101"></td>
+                <td>CS101</td>
+                <td>Introduction to Programming</td>
+                <td>4</td>
+                <td>Dr. Smith</td>
+                <td>MWF 9:00-10:00</td>
+                <td>None</td>
+                <td>30/40</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" name="course2" value="CS202"></td>
+                <td>CS202</td>
+                <td>Data Structures</td>
+                <td>4</td>
+                <td>Dr. Johnson</td>
+                <td>TTh 11:00-12:30</td>
+                <td>CS101</td>
+                <td>25/30</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" name="course3" value="MATH301"></td>
+                <td>MATH301</td>
+                <td>Calculus III</td>
+                <td>3</td>
+                <td>Dr. Williams</td>
+                <td>MWF 14:00-15:00</td>
+                <td>MATH201</td>
+                <td>28/35</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" name="course4" value="PHY201"></td>
+                <td>PHY201</td>
+                <td>Physics II</td>
+                <td>4</td>
+                <td>Dr. Brown</td>
+                <td>TTh 9:30-11:00</td>
+                <td>PHY101</td>
+                <td>20/25</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" name="course5" value="ENG305"></td>
+                <td>ENG305</td>
+                <td>Technical Writing</td>
+                <td>3</td>
+                <td>Prof. Davis</td>
+                <td>MW 16:00-17:30</td>
+                <td>ENG101</td>
+                <td>15/20</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" name="course6" value="CS303"></td>
+                <td>CS303</td>
+                <td>Database Systems</td>
+                <td>3</td>
+                <td>Dr. Martinez</td>
+                <td>TTh 14:00-15:30</td>
+                <td>CS202</td>
+                <td>22/30</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" name="course7" value="CS404"></td>
+                <td>CS404</td>
+                <td>Algorithms</td>
+                <td>4</td>
+                <td>Dr. Lee</td>
+                <td>MWF 10:00-11:00</td>
+                <td>CS202, MATH301</td>
+                <td>18/25</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" name="course8" value="CS405"></td>
+                <td>CS405</td>
+                <td>Operating Systems</td>
+                <td>4</td>
+                <td>Dr. Chen</td>
+                <td>TTh 16:00-17:30</td>
+                <td>CS202</td>
+                <td>30/30 (FULL)</td>
+            </tr>
+            <tr>
+                <td colspan="2"><strong>Total Selected:</strong></td>
+                <td colspan="6"><em>Calculate total credits selected</em></td>
+            </tr>
+
+        </table>
+    </fieldset>
+    <fieldset>
+        <legend>Additional Options</legend>
+        <p><strong>Registration Type:</strong></p>
+        <input type="radio" id="full-time" name="reg-type" value="full-time" checked>
+        <label for="full-time">Full-Time (12+ credits)</label><br>
+        <input type="radio" id="part-time" name="reg-type" value="part-time">
+        <label for="part-time">Part-Time (Less than 12 credits)</label>
+        <br><br>
+        <p><strong>Special Accommodations:</strong></p>
+        <input type="checkbox" id="disability" name="disability" value="yes">
+        <label for="disability">Disability Services Required</label><br>
+        <input type="checkbox" id="veteran" name="veteran" value="yes">
+        <label for="veteran">Veteran Services</label><br>
+        <input type="checkbox" id="international" name="international" value="yes">
+        <label for="international">International Student Support</label>
+        <br><br>
+        <label for="notes">Additional Notes/Requests:</label><br>
+        <textarea id="notes" name="notes" rows="5" cols="80"></textarea>
+        <br>
+    </fieldset>
+            <input type="submit" value="Submit Registration">
+        <input type="reset" value="Clear Form">
+</form> 
+<hr>
+<h2>Weekly Class Schedule (Task: Complete this schedule)</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <caption><strong>Fall 2024 Schedule</strong></caption>
+    <tr>
+        <th>Time</th>
+        <th>Monday</th>
+        <th>Tuesday</th>
+        <th>Wednesday</th>
+        <th>Thursday</th>
+        <th>Friday</th>
+    </tr>
+    <tr>
+        <td>8:00-9:00</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>9:00-10:00</td>
+        <td rowspan="1">CS101<br>Room: A101</td>
+        <td></td>
+        <td rowspan="1">CS101<br>Room: A101</td>
+        <td></td>
+        <td rowspan="1">CS101<br>Room: A101</td>
+    </tr>
+    <tr>
+        <td>10:00-11:00</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>11:00-12:00</td>
+        <td></td>
+        <td rowspan="2">CS202<br>Room: B205</td>
+        <td></td>
+        <td rowspan="2">CS202<br>Room: B205</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>12:00-13:00</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>13:00-14:00</td>
+        <td colspan="5" align="center"><strong>LUNCH BREAK</strong></td>
+    </tr>
+    <tr>
+        <td>14:00-15:00</td>
+        <td>MATH301<br>Room: C301</td>
+        <td></td>
+        <td>MATH301<br>Room: C301</td>
+        <td></td>
+        <td>MATH301<br>Room: C301</td>
+    </tr>
+    <tr>
+        <td>15:00-16:00</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+<br>
+<details>
+    <summary><strong>View Building Locations Map</strong></summary>
+    <p>Building A: Computer Science Department - North Campus</p>
+    <p>Building B: Engineering Department - East Campus</p>
+    <p>Building C: Mathematics Department - South Campus</p>
+    <p>Building D: Physics Department - West Campus</p>
+</details>
+<hr>
+<h2>Academic Transcript (Task: Create nested tables)</h2>
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <tr>
+        <th colspan="6" bgcolor="#cccccc">OFFICIAL TRANSCRIPT</th>
+    </tr>
+    <tr>
+        <th colspan="6">Student ID: 12345678 | Name: John Doe | Major: Computer Science</th>
+    </tr>
+    <tr>
+        <td colspan="6">
+            <strong>FALL 2023</strong>
+            <table border="1" width="100%" cellpadding="5">
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Credits</th>
+                    <th>Grade</th>
+                    <th>Points</th>
+                </tr>
+                <tr>
+                    <td>CS101</td>
+                    <td>Introduction to Programming</td>
+                    <td>4</td>
+                    <td>A</td>
+                    <td>16.0</td>
+                </tr>
+                <tr>
+                    <td>MATH201</td>
+                    <td>Calculus II</td>
+                    <td>3</td>
+                    <td>B+</td>
+                    <td>9.9</td>
+                </tr>
+                <tr>
+                    <td>ENG101</td>
+                    <td>English Composition</td>
+                    <td>3</td>
+                    <td>A-</td>
+                    <td>11.1</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="right"><strong>Semester GPA:</strong></td>
+                    <td><strong>10</strong></td>
+                    <td colspan="2"><strong>3.70</strong></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="6">
+            <strong>SPRING 2024</strong>
+            <table border="1" width="100%" cellpadding="5">
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Credits</th>
+                    <th>Grade</th>
+                    <th>Points</th>
+                </tr>
+                <tr>
+                    <td colspan="5" align="center"><em>Add Spring 2024 courses here...</em></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr bgcolor="#ffffcc">
+        <td colspan="2" align="right"><strong>Cumulative GPA:</strong></td>
+        <td><strong>Credits: 10</strong></td>
+        <td colspan="3"><strong>GPA: 3.70</strong></td>
+    </tr>
+</table>
+<dl>
+    <dt><strong>Dr. Sarah Smith</strong></dt>
+    <dd>
+        <strong>Title:</strong> Professor of Computer Science<br>
+        <strong>Office:</strong> Building A, Room 301<br>
+        <strong>Email:</strong> <a href="mailto:s.smith@university.edu">s.smith@university.edu</a><br>
+        <strong>Office Hours:</strong> Monday & Wednesday 2:00-4:00 PM<br>
+        <strong>Research Interests:</strong>
+        <ul>
+            <li>Artificial Intelligence</li>
+            <li>Machine Learning</li>
+            <li>Natural Language Processing</li>
+        </ul>
+    </dd>   
+    <dt><strong>Dr. Michael Johnson</strong></dt>
+    <dd>
+        <strong>Title:</strong> Associate Professor of Computer Science<br>
+        <strong>Office:</strong> Building A, Room 305<br>
+        <strong>Email:</strong> <a href="mailto:m.johnson@university.edu">m.johnson@university.edu</a><br>
+        <strong>Office Hours:</strong> Tuesday & Thursday 10:00 AM-12:00 PM<br>
+        <strong>Research Interests:</strong>
+        <ul>
+            <li>Data Structures</li>
+            <li>Algorithm Design</li>
+            <li>Computational Complexity</li>
+        </ul>
+    </dd>
+    <dt><strong>Task:</strong></dt>
+    <dd><em>Add at least 3 more faculty members using the same format...</em></dd>
+</dl>
+</body>
+</html>
+
